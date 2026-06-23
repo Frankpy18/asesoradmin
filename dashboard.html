@@ -763,15 +763,6 @@ function renderDash(a) {
       data: {
         labels: a.trend.map(t => t.fecha),
         datasets: [{
-          label: 'TNPS Diario',
-          data: a.trend.map(t => t.tnps),
-          borderColor: '#0a632e',
-          backgroundColor: 'rgba(10,99,46,0.08)',
-          borderWidth: 2.5,
-          pointRadius: 5,
-          tension: 0.4,
-          fill: true
-        },{
           label: 'Meta ' + META_TNPS + '%',
           data: a.trend.map(() => META_TNPS),
           borderColor: '#e53935',
@@ -781,7 +772,22 @@ function renderDash(a) {
           pointRadius: 0,
           pointHoverRadius: 0,
           fill: false,
-          tension: 0
+          tension: 0,
+          order: 1
+        },{
+          label: 'TNPS Diario',
+          data: a.trend.map(t => t.tnps),
+          borderColor: '#0a632e',
+          backgroundColor: 'rgba(10,99,46,0.08)',
+          borderWidth: 2.5,
+          pointRadius: 6,
+          pointHoverRadius: 8,
+          pointBackgroundColor: '#ffffff',
+          pointBorderColor: '#0a632e',
+          pointBorderWidth: 2.5,
+          tension: 0.4,
+          fill: true,
+          order: 0
         }]
       },
       options: {
