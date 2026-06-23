@@ -195,6 +195,52 @@ header{
   #dashScreen{padding:16px 14px 32px;}
   .tc-num{font-size:40px;}
 }
+
+.analysis-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:22px 24px;position:relative;overflow:hidden;margin-top:20px;
+  animation:fadeUp .4s ease .1s both;
+}
+.analysis-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red),var(--yellow),var(--green));
+}
+.analysis-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;
+}
+.analysis-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
+}
+.analysis-metric{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:12px;
+  background:var(--card2);border:1px solid var(--border2);
+  transition:border-color .2s,transform .15s;
+}
+.analysis-metric:hover{border-color:var(--accent);transform:translateY(-1px);}
+.am-icon{
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;border:1px solid transparent;
+}
+.am-data{flex:1;min-width:0;}
+.am-value{
+  font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;
+  line-height:1.1;color:var(--accent);
+}
+.am-label{
+  font-size:10px;color:var(--muted2);margin-top:2px;
+  line-height:1.3;letter-spacing:.3px;
+}
+@media(max-width:960px){
+  .analysis-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:680px){
+  .analysis-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:420px){
+  .analysis-grid{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
@@ -289,6 +335,52 @@ header{
       <div id="surveysContainer"></div>
     </div>
   </div>
+
+  <div class="analysis-card">
+    <div class="analysis-header">
+      <div class="section-title" style="margin-bottom:0"><span class="st-dot" style="background:var(--red)"></span>Análisis TNPS del Día</div>
+    </div>
+    <div class="analysis-grid">
+      <div class="analysis-metric">
+        <div class="am-icon" style="background:var(--red2);border-color:rgba(255,79,109,.3);">✂️</div>
+        <div class="am-data">
+          <div class="am-value" id="cortesHoy">—</div>
+          <div class="am-label">Cortes Cliente Hoy</div>
+        </div>
+      </div>
+      <div class="analysis-metric">
+        <div class="am-icon" style="background:rgba(10,99,46,.1);border-color:rgba(10,99,46,.25);">📊</div>
+        <div class="am-data">
+          <div class="am-value" id="medianaVal">—</div>
+          <div class="am-label">TNPS Mín. Objetivo (Mediana)</div>
+        </div>
+      </div>
+      <div class="analysis-metric">
+        <div class="am-icon" style="background:var(--yellow2);border-color:rgba(255,215,64,.3);">📐</div>
+        <div class="am-data">
+          <div class="am-value" id="gapVal">—</div>
+          <div class="am-label">Gap vs Mediana</div>
+        </div>
+      </div>
+      <div class="analysis-metric">
+        <div class="am-icon" style="background:var(--red2);border-color:rgba(255,79,109,.3);">🎯</div>
+        <div class="am-data">
+          <div class="am-value" id="promMetaVal">—</div>
+          <div class="am-label">Promotores p/ Meta 82%</div>
+        </div>
+      </div>
+      <div class="analysis-metric">
+        <div class="am-icon" style="background:var(--green2);border-color:rgba(0,230,118,.3);">📈</div>
+        <div class="am-data">
+          <div class="am-value" id="promMedianaVal">—</div>
+          <div class="am-label">Promotores p/ Mediana</div>
+        </div>
+      </div>
+    </div>
+    <div class="trend-note" style="margin-top:14px;">
+      💡 <strong>Mediana TNPS:</strong> Calculada con el TNPS de cada día del mes actual. El <strong>Gap</strong> es la diferencia entre tu TNPS de hoy y la mediana. Los <strong>promotores faltantes</strong> son encuestas 9-10 adicionales necesarias para alcanzar la meta.
+    </div>
+  </div>
 </div>
 
 <script>
@@ -313,6 +405,8 @@ const COL_FECHA       = "FECHA";              // Fecha DD/MM/YYYY o serial
 const COL_HORA_FIN    = "HORA FIN DE LLAMADA"; // Hora fin de llamada
 const COL_DURACION    = "DURACION";
 const COL_ID_LLAMADA  = "ID DE LLAMADA";
+const COL_CORTADA_POR = "CORTADA POR";
+const META_TNPS = 82;
 
 // =========================================================================
 
@@ -375,6 +469,29 @@ function calcTNPS(prom, det, total) {
   return ((prom - det) / total) * 100;
 }
 
+function calcMediana(arr) {
+  if (!arr || arr.length === 0) return null;
+  const sorted = arr.filter(v => v !== null && v !== undefined && !isNaN(v)).sort((a, b) => a - b);
+  if (sorted.length === 0) return null;
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function calcPromFaltantes(encHoy, promHoy, detHoy, target) {
+  if (encHoy === 0 || target === null || target === undefined || isNaN(target)) return null;
+  const tnpsHoy = ((promHoy - detHoy) / encHoy) * 100;
+  if (tnpsHoy >= target) return 0;
+  if (target >= 100) {
+    const neuHoy = encHoy - promHoy - detHoy;
+    if (detHoy > 0 || neuHoy > 0) return null;
+    return 0;
+  }
+  const num = (target * encHoy) - (100 * promHoy) + (100 * detHoy);
+  const den = 100 - target;
+  if (den === 0) return null;
+  return Math.max(0, Math.ceil(num / den));
+}
+
 // Obtiene el YYYYMM de un serial Excel
 function excelToYYYYMM(serial) {
   const d = excelToDate(serial);
@@ -411,9 +528,13 @@ async function inicializarDatos() {
         nombre:     row[COL_DIST_NOMBRE]?.trim() || '—',
         supervisor: row[COL_DIST_SUPER]?.trim()  || 'Sin asignar',
         mes: { prom: 0, pas: 0, det: 0, total: 0, tnps: null, atendidas: 0 },
-        dia: { prom: 0, pas: 0, det: 0, total: 0, tnps: null, atendidas: 0 },
+        dia: { prom: 0, pas: 0, det: 0, total: 0, tnps: null, atendidas: 0, cortesCliente: 0 },
         last3: [],
-        trend: []
+        trend: [],
+        medianaTnps: null,
+        gapMediana: null,
+        promMeta: null,
+        promMediana: null
       };
     });
 
@@ -454,6 +575,12 @@ async function inicializarDatos() {
         if (esHoy) {
           a.dia.atendidas++;
         }
+      }
+
+      // ── A2. Contar Cortes de Cliente ──────────────────────────────────────────
+      const cortadaPor = row[COL_CORTADA_POR]?.trim().toUpperCase();
+      if (esHoy && cortadaPor === 'CLIENTE') {
+        a.dia.cortesCliente++;
       }
 
       // ── B. Calcular Encuestas (Solo con NPS válido) ───────────────────────────
@@ -530,6 +657,18 @@ async function inicializarDatos() {
 
       // TNPS del día
       a.dia.tnps = calcTNPS(a.dia.prom, a.dia.det, a.dia.total);
+
+      // Mediana de TNPS diarios del mes
+      a.medianaTnps = calcMediana(dailyTNPSValues);
+
+      // Gap vs Mediana
+      if (a.dia.tnps !== null && a.medianaTnps !== null) {
+        a.gapMediana = a.dia.tnps - a.medianaTnps;
+      }
+
+      // Promotores faltantes para meta 82% y para mediana
+      a.promMeta = calcPromFaltantes(a.dia.total, a.dia.prom, a.dia.det, META_TNPS);
+      a.promMediana = calcPromFaltantes(a.dia.total, a.dia.prom, a.dia.det, a.medianaTnps);
 
       // Últimas 3 encuestas del día más reciente
       const recsHoy = enc[codigo][maxFechaInt] || [];
@@ -624,6 +763,7 @@ function renderDash(a) {
       data: {
         labels: a.trend.map(t => t.fecha),
         datasets: [{
+          label: 'TNPS Diario',
           data: a.trend.map(t => t.tnps),
           borderColor: '#0a632e',
           backgroundColor: 'rgba(10,99,46,0.08)',
@@ -631,12 +771,23 @@ function renderDash(a) {
           pointRadius: 5,
           tension: 0.4,
           fill: true
+        },{
+          label: 'Meta ' + META_TNPS + '%',
+          data: a.trend.map(() => META_TNPS),
+          borderColor: '#e53935',
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          borderDash: [8, 4],
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          fill: false,
+          tension: 0
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+        plugins: { legend: { display: true, labels: { usePointStyle: true, color: '#5a7a6a', font: { size: 11, family: "'DM Sans', sans-serif" }, padding: 16 } } },
         scales: {
           x: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#719d88' } },
           y: { min: -100, max: 100, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#719d88' } }
@@ -666,6 +817,43 @@ function renderDash(a) {
           </div>
         </div>`;
     }).join('');
+  }
+
+  // ── Análisis TNPS del Día ─────────────────────────────────────────────
+  document.getElementById('cortesHoy').textContent = a.dia.cortesCliente;
+  document.getElementById('cortesHoy').style.color = a.dia.cortesCliente > 0 ? 'var(--red)' : 'var(--green)';
+
+  if (a.medianaTnps !== null) {
+    document.getElementById('medianaVal').textContent = a.medianaTnps.toFixed(2) + '%';
+    document.getElementById('medianaVal').style.color = tnpsColor(a.medianaTnps);
+  } else {
+    document.getElementById('medianaVal').textContent = '—';
+    document.getElementById('medianaVal').style.color = 'var(--muted2)';
+  }
+
+  if (a.gapMediana !== null) {
+    const gapStr = (a.gapMediana >= 0 ? '+' : '') + a.gapMediana.toFixed(2) + '%';
+    document.getElementById('gapVal').textContent = gapStr;
+    document.getElementById('gapVal').style.color = a.gapMediana >= 0 ? 'var(--green)' : 'var(--red)';
+  } else {
+    document.getElementById('gapVal').textContent = '—';
+    document.getElementById('gapVal').style.color = 'var(--muted2)';
+  }
+
+  if (a.promMeta !== null) {
+    document.getElementById('promMetaVal').textContent = a.promMeta === 0 ? '✓ En meta' : a.promMeta;
+    document.getElementById('promMetaVal').style.color = a.promMeta === 0 ? 'var(--green)' : 'var(--yellow)';
+  } else {
+    document.getElementById('promMetaVal').textContent = '—';
+    document.getElementById('promMetaVal').style.color = 'var(--muted2)';
+  }
+
+  if (a.promMediana !== null) {
+    document.getElementById('promMedianaVal').textContent = a.promMediana === 0 ? '✓ Sobre mediana' : a.promMediana;
+    document.getElementById('promMedianaVal').style.color = a.promMediana === 0 ? 'var(--green)' : 'var(--yellow)';
+  } else {
+    document.getElementById('promMedianaVal').textContent = '—';
+    document.getElementById('promMedianaVal').style.color = 'var(--muted2)';
   }
 
   document.getElementById('loginScreen').style.display = 'none';
