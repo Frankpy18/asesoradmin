@@ -1050,7 +1050,7 @@ function getCuartilInfo(tnpsAcum, totalEnc) {
     return {
       key: 'vol', label: 'Vol. Bajo', shortLabel: 'V.B.',
       icon: '📉', cssClass: 'cc-vol', badgeClass: 'cuartil-vol',
-      desc: 'Volumen bajo de encuestas. Se necesitan al menos 5 encuestas para clasificar en un cuartil.',
+      desc: '¡Ánimo! Aún estamos recopilando tus encuestas. Cada llamada es una oportunidad para brillar. 💪',
       color: 'var(--muted2)'
     };
   }
@@ -1058,38 +1058,38 @@ function getCuartilInfo(tnpsAcum, totalEnc) {
     return {
       key: 'vol', label: 'Sin datos', shortLabel: '—',
       icon: '❓', cssClass: 'cc-vol', badgeClass: 'cuartil-vol',
-      desc: 'No hay datos de TNPS disponibles para calcular el cuartil.',
+      desc: 'Pronto tendremos tu clasificación. ¡Tu próxima llamada puede marcar la diferencia!',
       color: 'var(--muted2)'
     };
   }
   if (tnpsAcum < 50) {
     return {
-      key: 'q1', label: 'Q1 · Crítico', shortLabel: 'Q1',
+      key: 'q1', label: 'Asesor Crítico', shortLabel: 'Crítico',
       icon: '🔴', cssClass: 'cc-q1', badgeClass: 'cuartil-q1',
-      desc: 'Cuartil Crítico — TNPS acumulado inferior a 50%. Requiere plan de acción inmediato con foco en ESCUCHA y CONECTA.',
+      desc: '¡No te rindas! Cada llamada es una nueva oportunidad. Enfócate en escuchar al cliente y conectar con empatía. ¡Tú puedes dar la vuelta! 🚀',
       color: 'var(--red)'
     };
   }
   if (tnpsAcum < 70) {
     return {
-      key: 'q2', label: 'Q2 · Riesgo', shortLabel: 'Q2',
+      key: 'q2', label: 'Asesor en Riesgo', shortLabel: 'Riesgo',
       icon: '🟡', cssClass: 'cc-q2', badgeClass: 'cuartil-q2',
-      desc: 'Cuartil en Riesgo — TNPS acumulado entre 50% y 69%. Monitoreo cercano y refuerzo de técnicas de cierre.',
+      desc: '¡Vas por buen camino! Estás cerca de superar este nivel. Refuerza tu cierre y verás cómo suben tus números. ¡Sigue adelante! 💛',
       color: 'var(--yellow)'
     };
   }
   if (tnpsAcum < 83) {
     return {
-      key: 'q3', label: 'Q3 · Sólido', shortLabel: 'Q3',
+      key: 'q3', label: 'Asesor Sólido', shortLabel: 'Sólido',
       icon: '🟢', cssClass: 'cc-q3', badgeClass: 'cuartil-q3',
-      desc: 'Cuartil Sólido — TNPS acumulado entre 70% y 82%. Buen desempeño, mantener consistencia para alcanzar Élite.',
+      desc: '¡Excelente trabajo! Tu constancia se nota. Mantén esa energía y estarás en la Élite muy pronto. ¡Eres un referente! 🌟',
       color: 'var(--accent)'
     };
   }
   return {
-    key: 'q4', label: 'Q4 · Élite', shortLabel: 'Q4',
+    key: 'q4', label: 'Asesor Élite', shortLabel: 'Élite',
     icon: '⭐', cssClass: 'cc-q4', badgeClass: 'cuartil-q4',
-    desc: 'Cuartil Élite — TNPS acumulado de 83% o superior. ¡Rendimiento excepcional! Referente para el equipo.',
+    desc: '¡Eres un crack! Tu desempeño es excepcional y eres inspiración para todo el equipo. ¡Sigue marcando la diferencia! 🏆🔥',
     color: 'var(--green)'
   };
 }
@@ -1114,7 +1114,7 @@ function renderCuartil(a) {
   document.getElementById('cuartilDesc').textContent = q.desc;
 
   const tnpsEl = document.getElementById('cuartilTnps');
-  tnpsEl.textContent = tnpsAcum !== null ? tnpsAcum.toFixed(1) + '%' : '—';
+  tnpsEl.textContent = tnpsAcum !== null ? tnpsAcum.toFixed(2) + '%' : '—';
   tnpsEl.style.color = q.color;
 }
 
