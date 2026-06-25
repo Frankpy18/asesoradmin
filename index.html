@@ -91,7 +91,7 @@
         border-radius: 12px;
         border: none;
         color: white;
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 600;
         font-family: 'DM Sans', sans-serif;
         cursor: pointer;
@@ -100,24 +100,11 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-    }
-    
-    .btn-green {
-        background: linear-gradient(135deg, #0F2A1D, #375534);
-        box-shadow: 0 4px 12px rgba(15, 42, 29, 0.25);
-    }
-    
-    .btn-green:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(15, 42, 29, 0.4);
-    }
-    
-    .btn-blue {
         background: linear-gradient(135deg, #021024, #052659);
         box-shadow: 0 4px 12px rgba(2, 16, 36, 0.25);
     }
     
-    .btn-blue:hover {
+    .btn-launch:hover {
         transform: translateY(-2px);
         box-shadow: 0 8px 20px rgba(2, 16, 36, 0.4);
     }
@@ -149,10 +136,7 @@
         <h1 class="title">MI TNPS</h1>
         <p class="subtitle">Consola de Control de Operaciones y Seguimiento de Liderazgo.</p>
         
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-            <button class="btn-launch btn-green" onclick="abrirSistema('v1')">Versión Esmeralda (Verde) 🟢</button>
-            <button class="btn-launch btn-blue" onclick="abrirSistema('v2')">Versión Zafiro (Azul) 🔵</button>
-        </div>
+        <button class="btn-launch" onclick="abrirSistema()">Iniciar Consola Segura →</button>
         
         <div class="note">
             ⚠️ Si es tu primera vez ingresando, asegúrate de permitir las <b>ventanas emergentes (pop-ups)</b> en la barra de tu navegador.
@@ -160,13 +144,12 @@
     </div>
 
     <script>
-        function abrirSistema(version) {
+        function abrirSistema() {
             // Parámetros para forzar la apertura como ventana independiente
             const opciones = "width=1366,height=768,toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes";
             
-            // Selector de versión
-            const url = version === 'v2' ? 'dashboard_v2.html' : 'dashboard.html';
-            window.open(url, 'TNPS_Dashboard', opciones);
+            // Abre directamente la versión v2 (azul) elegida
+            window.open('dashboard_v2.html', 'TNPS_Dashboard', opciones);
         }
     </script>
 </body>
