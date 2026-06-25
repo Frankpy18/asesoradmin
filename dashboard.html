@@ -241,6 +241,160 @@ header{
 @media(max-width:420px){
   .analysis-grid{grid-template-columns:1fr;}
 }
+
+/* Banner Lema */
+.lema-banner {
+  background: linear-gradient(135deg, rgba(10,99,46,0.06), rgba(42,139,82,0.02));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 20px;
+  text-align: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 10px rgba(10,99,46,0.03);
+}
+@media(max-width: 680px) {
+  .lema-banner {
+    font-size: 13px;
+    padding: 10px 14px;
+    letter-spacing: 0px;
+  }
+}
+
+/* Cuartil Badge */
+.cuartil-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  animation: fadeUp 0.4s ease 0.1s both;
+  white-space: nowrap;
+}
+.cuartil-badge .cb-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+.cuartil-badge .cb-label {
+  line-height: 1;
+}
+.cuartil-q1 {
+  background: linear-gradient(135deg, rgba(161,77,52,0.15), rgba(161,77,52,0.06));
+  border: 1.5px solid rgba(161,77,52,0.4);
+  color: var(--red);
+}
+.cuartil-q2 {
+  background: linear-gradient(135deg, rgba(219,160,69,0.15), rgba(219,160,69,0.06));
+  border: 1.5px solid rgba(219,160,69,0.4);
+  color: var(--yellow);
+}
+.cuartil-q3 {
+  background: linear-gradient(135deg, rgba(10,99,46,0.12), rgba(42,139,82,0.04));
+  border: 1.5px solid rgba(10,99,46,0.35);
+  color: var(--accent);
+}
+.cuartil-q4 {
+  background: linear-gradient(135deg, rgba(42,139,82,0.18), rgba(0,230,118,0.06));
+  border: 1.5px solid rgba(42,139,82,0.5);
+  color: var(--green);
+  box-shadow: 0 0 12px rgba(42,139,82,0.1);
+}
+.cuartil-vol {
+  background: rgba(0,0,0,0.04);
+  border: 1.5px solid var(--border2);
+  color: var(--muted2);
+}
+
+/* Cuartil Card */
+.cuartil-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.4s ease 0.08s both;
+}
+.cuartil-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.cuartil-card.cc-q1::before { background: var(--red); }
+.cuartil-card.cc-q2::before { background: var(--yellow); }
+.cuartil-card.cc-q3::before { background: var(--accent); }
+.cuartil-card.cc-q4::before { background: linear-gradient(90deg, var(--green), #00e676); }
+.cuartil-card.cc-vol::before { background: var(--border2); }
+
+.cc-rank-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.cc-q1 .cc-rank-icon { background: var(--red2); border: 1px solid rgba(255,79,109,.3); }
+.cc-q2 .cc-rank-icon { background: var(--yellow2); border: 1px solid rgba(255,215,64,.3); }
+.cc-q3 .cc-rank-icon { background: rgba(10,99,46,.1); border: 1px solid rgba(10,99,46,.25); }
+.cc-q4 .cc-rank-icon { background: var(--green2); border: 1px solid rgba(0,230,118,.3); }
+.cc-vol .cc-rank-icon { background: var(--card2); border: 1px solid var(--border2); }
+
+.cc-info { flex: 1; min-width: 0; }
+.cc-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cc-q1 .cc-title { color: var(--red); }
+.cc-q2 .cc-title { color: var(--yellow); }
+.cc-q3 .cc-title { color: var(--accent); }
+.cc-q4 .cc-title { color: var(--green); }
+.cc-vol .cc-title { color: var(--muted2); }
+
+.cc-desc {
+  font-size: 12px;
+  color: var(--muted2);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.cc-tnps-ref {
+  text-align: right;
+  flex-shrink: 0;
+}
+.cc-tnps-val {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+.cc-tnps-label {
+  font-size: 10px;
+  color: var(--muted2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+@media(max-width: 680px) {
+  .cuartil-card { padding: 14px 16px; gap: 12px; }
+  .cc-rank-icon { width: 42px; height: 42px; font-size: 20px; border-radius: 10px; }
+  .cc-title { font-size: 16px; }
+  .cc-tnps-val { font-size: 22px; }
+}
 </style>
 </head>
 <body>
@@ -277,10 +431,28 @@ header{
       <div class="agent-avatar">👤</div>
       <div>
         <div class="agent-name" id="dashName">—</div>
-        <div class="agent-meta">Supervisor: <span id="dashSup">—</span> &nbsp;·&nbsp; <span class="agent-id" id="dashId">—</span></div>
+        <div class="agent-meta">Supervisor: <span id="dashSup">—</span> &nbsp;·&nbsp; <span class="agent-id" id="dashId">—</span> &nbsp; <span id="cuartilBadge" class="cuartil-badge" style="display:none;"></span></div>
       </div>
     </div>
     <button class="btn-salir" onclick="salir()">← Salir</button>
+  </div>
+
+  <!-- Banner Lema -->
+  <div class="lema-banner">
+    Escucha 👂 / Conecta ❤️ / Procesa 🛠️ / Rebate 🛡️ / Beneficio 🎁 / Cierre 🏁
+  </div>
+
+  <!-- Cuartil Classification Card -->
+  <div class="cuartil-card" id="cuartilCard" style="display:none;">
+    <div class="cc-rank-icon" id="cuartilIcon">—</div>
+    <div class="cc-info">
+      <div class="cc-title" id="cuartilTitle">—</div>
+      <div class="cc-desc" id="cuartilDesc">—</div>
+    </div>
+    <div class="cc-tnps-ref">
+      <div class="cc-tnps-val" id="cuartilTnps">—</div>
+      <div class="cc-tnps-label">TNPS Acum.</div>
+    </div>
   </div>
 
   <div class="compare-row">
@@ -862,14 +1034,97 @@ function renderDash(a) {
     document.getElementById('promMedianaVal').style.color = 'var(--muted2)';
   }
 
+  // ── Cuartil Classification ────────────────────────────────────────────
+  renderCuartil(a);
+
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('dashScreen').style.display  = 'block';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// Cuartil Classification Logic
+// ══════════════════════════════════════════════════════════════════════════
+function getCuartilInfo(tnpsAcum, totalEnc) {
+  // Vol. bajo: less than 5 surveys
+  if (totalEnc < 5) {
+    return {
+      key: 'vol', label: 'Vol. Bajo', shortLabel: 'V.B.',
+      icon: '📉', cssClass: 'cc-vol', badgeClass: 'cuartil-vol',
+      desc: 'Volumen bajo de encuestas. Se necesitan al menos 5 encuestas para clasificar en un cuartil.',
+      color: 'var(--muted2)'
+    };
+  }
+  if (tnpsAcum === null || isNaN(tnpsAcum)) {
+    return {
+      key: 'vol', label: 'Sin datos', shortLabel: '—',
+      icon: '❓', cssClass: 'cc-vol', badgeClass: 'cuartil-vol',
+      desc: 'No hay datos de TNPS disponibles para calcular el cuartil.',
+      color: 'var(--muted2)'
+    };
+  }
+  if (tnpsAcum < 50) {
+    return {
+      key: 'q1', label: 'Q1 · Crítico', shortLabel: 'Q1',
+      icon: '🔴', cssClass: 'cc-q1', badgeClass: 'cuartil-q1',
+      desc: 'Cuartil Crítico — TNPS acumulado inferior a 50%. Requiere plan de acción inmediato con foco en ESCUCHA y CONECTA.',
+      color: 'var(--red)'
+    };
+  }
+  if (tnpsAcum < 70) {
+    return {
+      key: 'q2', label: 'Q2 · Riesgo', shortLabel: 'Q2',
+      icon: '🟡', cssClass: 'cc-q2', badgeClass: 'cuartil-q2',
+      desc: 'Cuartil en Riesgo — TNPS acumulado entre 50% y 69%. Monitoreo cercano y refuerzo de técnicas de cierre.',
+      color: 'var(--yellow)'
+    };
+  }
+  if (tnpsAcum < 83) {
+    return {
+      key: 'q3', label: 'Q3 · Sólido', shortLabel: 'Q3',
+      icon: '🟢', cssClass: 'cc-q3', badgeClass: 'cuartil-q3',
+      desc: 'Cuartil Sólido — TNPS acumulado entre 70% y 82%. Buen desempeño, mantener consistencia para alcanzar Élite.',
+      color: 'var(--accent)'
+    };
+  }
+  return {
+    key: 'q4', label: 'Q4 · Élite', shortLabel: 'Q4',
+    icon: '⭐', cssClass: 'cc-q4', badgeClass: 'cuartil-q4',
+    desc: 'Cuartil Élite — TNPS acumulado de 83% o superior. ¡Rendimiento excepcional! Referente para el equipo.',
+    color: 'var(--green)'
+  };
+}
+
+function renderCuartil(a) {
+  const tnpsAcum = a.mes.tnps;
+  const totalEnc = a.mes.total;
+  const q = getCuartilInfo(tnpsAcum, totalEnc);
+
+  // Badge inline (next to name)
+  const badge = document.getElementById('cuartilBadge');
+  badge.style.display = 'inline-flex';
+  badge.className = 'cuartil-badge ' + q.badgeClass;
+  badge.innerHTML = `<span class="cb-icon">${q.icon}</span><span class="cb-label">${q.label}</span>`;
+
+  // Full card
+  const card = document.getElementById('cuartilCard');
+  card.style.display = 'flex';
+  card.className = 'cuartil-card ' + q.cssClass;
+  document.getElementById('cuartilIcon').textContent = q.icon;
+  document.getElementById('cuartilTitle').textContent = q.label;
+  document.getElementById('cuartilDesc').textContent = q.desc;
+
+  const tnpsEl = document.getElementById('cuartilTnps');
+  tnpsEl.textContent = tnpsAcum !== null ? tnpsAcum.toFixed(1) + '%' : '—';
+  tnpsEl.style.color = q.color;
 }
 
 function salir() {
   document.getElementById('dashScreen').style.display  = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('userInput').value = '';
+  // Reset cuartil elements
+  document.getElementById('cuartilBadge').style.display = 'none';
+  document.getElementById('cuartilCard').style.display = 'none';
 }
 
 // Bloquear el clic derecho (Menú contextual)
