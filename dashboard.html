@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi TNPS · Asesor</title>
+<title>Mi TNPS · Asesor v2</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <style>
 :root{
-  --bg:#E3EED4;--bg2:#d4e0c5;--card:#ffffff;--card2:#f0f5eb;
-  --border:#AEC3B0;--border2:#8ea898;
-  --accent:#0F2A1D;--accent2:#375534;
-  --green:#375534;--green2:rgba(55,85,52,0.12);
-  --yellow:#c49332;--yellow2:rgba(196,147,50,0.12);
-  --red:#944535;--red2:rgba(148,69,53,0.12);
-  --text:#0F2A1D;--muted:#6B9071;--muted2:#375534;
+  --bg:#C1E8FF;--bg2:#a3d3f0;--card:#ffffff;--card2:#e8f4ff;
+  --border:#7DA0CA;--border2:#5483B3;
+  --accent:#021024;--accent2:#052659;
+  --green:#052659;--green2:rgba(5,38,89,0.12);
+  --yellow:#d4952a;--yellow2:rgba(212,149,42,0.12);
+  --red:#8b2f3a;--red2:rgba(139,47,58,0.12);
+  --text:#021024;--muted:#5483B3;--muted2:#052659;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;flex-direction:column;}
 
 body::before{
   content:'';position:fixed;inset:0;
-  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(15,42,29,0.08),transparent);
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(2,16,36,0.08),transparent);
   pointer-events:none;z-index:0;
 }
 
@@ -36,7 +36,7 @@ header{
 .brand{display:flex;align-items:center;gap:10px;}
 .brand-ico{
   width:34px;height:34px;border-radius:9px;
-  background:linear-gradient(135deg,#0F2A1D,#375534);
+  background:linear-gradient(135deg,#021024,#052659);
   display:flex;align-items:center;justify-content:center;font-size:16px;
 }
 .brand-name{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;}
@@ -58,8 +58,8 @@ header{
 }
 .login-avatar{
   width:72px;height:72px;border-radius:50%;
-  background:linear-gradient(135deg,rgba(15,42,29,.18),rgba(55,85,52,.08));
-  border:2px solid rgba(15,42,29,.25);
+  background:linear-gradient(135deg,rgba(2,16,36,.18),rgba(5,38,89,.08));
+  border:2px solid rgba(2,16,36,.25);
   margin:0 auto 20px;display:flex;align-items:center;justify-content:center;
   font-size:32px;
 }
@@ -73,20 +73,20 @@ header{
   font-weight:600;letter-spacing:2px;text-transform:uppercase;
   outline:none;transition:border-color .2s,box-shadow .2s;
 }
-.user-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,42,29,.15);}
+.user-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(2,16,36,.15);}
 .user-input:disabled{opacity:0.5;cursor:not-allowed;}
 .user-input::placeholder{color:var(--muted);letter-spacing:1px;font-weight:400;font-family:'DM Sans',sans-serif;text-transform:none;}
 .input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;}
 .btn-ver{
   width:100%;padding:14px;border-radius:12px;border:none;
-  background:linear-gradient(135deg,#0F2A1D,#375534);
+  background:linear-gradient(135deg,#021024,#052659);
   color:#fff;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;
   cursor:pointer;transition:opacity .2s,transform .15s;letter-spacing:.3px;
 }
 .btn-ver:hover:not(:disabled){opacity:.9;transform:translateY(-1px);}
 .btn-ver:disabled{background:var(--border2);color:var(--muted2);cursor:not-allowed;transform:none;}
 .error-msg{
-  background:rgba(148,69,53,.1);border:1px solid rgba(148,69,53,.25);
+  background:rgba(139,47,58,.1);border:1px solid rgba(139,47,58,.25);
   color:var(--red);border-radius:8px;padding:10px 14px;
   font-size:13px;margin-top:12px;display:none;
 }
@@ -100,15 +100,15 @@ header{
 .agent-info{display:flex;align-items:center;gap:14px;}
 .agent-avatar{
   width:46px;height:46px;border-radius:50%;
-  background:linear-gradient(135deg,rgba(15,42,29,.2),rgba(55,85,52,.08));
-  border:1.5px solid rgba(15,42,29,.3);
+  background:linear-gradient(135deg,rgba(2,16,36,.2),rgba(5,38,89,.08));
+  border:1.5px solid rgba(2,16,36,.3);
   display:flex;align-items:center;justify-content:center;font-size:20px;
 }
 .agent-name{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;}
 .agent-meta{font-size:12px;color:var(--muted2);margin-top:2px;}
 .agent-id{
   font-family:'JetBrains Mono',monospace;font-size:11px;
-  background:rgba(15,42,29,.1);border:1px solid rgba(15,42,29,.2);
+  background:rgba(2,16,36,.1);border:1px solid rgba(2,16,36,.2);
   color:var(--accent);padding:2px 8px;border-radius:4px;
 }
 .btn-salir{
@@ -124,8 +124,8 @@ header{
   padding:22px 24px;position:relative;overflow:hidden;
 }
 .tnps-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c);}
-.tnps-card.day-card{--c:linear-gradient(90deg,#375534,#6B9071);}
-.tnps-card.mes-card{--c:linear-gradient(90deg,#0F2A1D,#375534);}
+.tnps-card.day-card{--c:linear-gradient(90deg,#052659,#5483B3);}
+.tnps-card.mes-card{--c:linear-gradient(90deg,#021024,#052659);}
 .tc-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
 .tc-ico{font-size:14px;}
 .tc-main{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px;}
@@ -133,9 +133,9 @@ header{
 .tc-unit{font-size:16px;color:var(--muted2);margin-bottom:8px;}
 .tc-pills{display:flex;gap:8px;flex-wrap:wrap;}
 .pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:500;}
-.pill.p{background:var(--green2);color:var(--green);border:1px solid rgba(55,85,52,.25);}
-.pill.pas{background:var(--yellow2);color:var(--yellow);border:1px solid rgba(196,147,50,.25);}
-.pill.d{background:var(--red2);color:var(--red);border:1px solid rgba(148,69,53,.25);}
+.pill.p{background:var(--green2);color:var(--green);border:1px solid rgba(5,38,89,.25);}
+.pill.pas{background:var(--yellow2);color:var(--yellow);border:1px solid rgba(212,149,42,.25);}
+.pill.d{background:var(--red2);color:var(--red);border:1px solid rgba(139,47,58,.25);}
 .pill.t{background:rgba(255,255,255,.05);color:var(--muted2);border:1px solid var(--border2);}
 .progress-bar{height:5px;background:var(--bg2);border-radius:3px;margin-top:14px;overflow:hidden;display:flex;gap:2px;}
 .pb-p{background:var(--green);border-radius:3px;height:100%;transition: width 0.5s ease;}
@@ -154,7 +154,7 @@ header{
 .chart-wrap{height:220px;position:relative;}
 .trend-note{
   margin-top:10px;padding:8px 12px;
-  background:rgba(15,42,29,.06);border:1px solid rgba(15,42,29,.14);
+  background:rgba(2,16,36,.06);border:1px solid rgba(2,16,36,.14);
   border-radius:8px;font-size:11px;color:var(--muted2);line-height:1.5;
 }
 
@@ -171,9 +171,9 @@ header{
   display:flex;align-items:center;justify-content:center;
   font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;
 }
-.badge-promotor{background:var(--green2);color:var(--green);border:1px solid rgba(55,85,52,.3);}
-.badge-pasivo{background:var(--yellow2);color:var(--yellow);border:1px solid rgba(196,147,50,.3);}
-.badge-detractor{background:var(--red2);color:var(--red);border:1px solid rgba(148,69,53,.3);}
+.badge-promotor{background:var(--green2);color:var(--green);border:1px solid rgba(5,38,89,.3);}
+.badge-pasivo{background:var(--yellow2);color:var(--yellow);border:1px solid rgba(212,149,42,.3);}
+.badge-detractor{background:var(--red2);color:var(--red);border:1px solid rgba(139,47,58,.3);}
 .survey-info{flex:1;min-width:0;}
 .survey-tipo{font-size:13px;font-weight:600;margin-bottom:3px;}
 .survey-tipo.promotor{color:var(--green);}
@@ -244,7 +244,7 @@ header{
 
 /* Banner Lema */
 .lema-banner {
-  background: linear-gradient(135deg, rgba(15,42,29,0.06), rgba(55,85,52,0.03));
+  background: linear-gradient(135deg, rgba(2,16,36,0.06), rgba(5,38,89,0.03));
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px 20px;
@@ -255,7 +255,7 @@ header{
   color: var(--accent);
   margin-bottom: 20px;
   letter-spacing: 0.5px;
-  box-shadow: 0 2px 10px rgba(15,42,29,0.04);
+  box-shadow: 0 2px 10px rgba(2,16,36,0.04);
 }
 @media(max-width: 680px) {
   .lema-banner {
@@ -288,25 +288,25 @@ header{
   line-height: 1;
 }
 .cuartil-q1 {
-  background: linear-gradient(135deg, rgba(148,69,53,0.15), rgba(148,69,53,0.06));
-  border: 1.5px solid rgba(148,69,53,0.4);
+  background: linear-gradient(135deg, rgba(139,47,58,0.15), rgba(139,47,58,0.06));
+  border: 1.5px solid rgba(139,47,58,0.4);
   color: var(--red);
 }
 .cuartil-q2 {
-  background: linear-gradient(135deg, rgba(196,147,50,0.15), rgba(196,147,50,0.06));
-  border: 1.5px solid rgba(196,147,50,0.4);
+  background: linear-gradient(135deg, rgba(212,149,42,0.15), rgba(212,149,42,0.06));
+  border: 1.5px solid rgba(212,149,42,0.4);
   color: var(--yellow);
 }
 .cuartil-q3 {
-  background: linear-gradient(135deg, rgba(15,42,29,0.12), rgba(55,85,52,0.04));
-  border: 1.5px solid rgba(15,42,29,0.35);
+  background: linear-gradient(135deg, rgba(2,16,36,0.12), rgba(5,38,89,0.04));
+  border: 1.5px solid rgba(2,16,36,0.35);
   color: var(--accent);
 }
 .cuartil-q4 {
-  background: linear-gradient(135deg, rgba(55,85,52,0.18), rgba(107,144,113,0.08));
-  border: 1.5px solid rgba(55,85,52,0.5);
+  background: linear-gradient(135deg, rgba(5,38,89,0.18), rgba(107,144,113,0.08));
+  border: 1.5px solid rgba(5,38,89,0.5);
   color: var(--green);
-  box-shadow: 0 0 12px rgba(55,85,52,0.12);
+  box-shadow: 0 0 12px rgba(5,38,89,0.12);
 }
 .cuartil-vol {
   background: rgba(0,0,0,0.04);
@@ -337,7 +337,7 @@ header{
 .cuartil-card.cc-q1::before { background: var(--red); }
 .cuartil-card.cc-q2::before { background: var(--yellow); }
 .cuartil-card.cc-q3::before { background: var(--accent); }
-.cuartil-card.cc-q4::before { background: linear-gradient(90deg, #375534, #6B9071); }
+.cuartil-card.cc-q4::before { background: linear-gradient(90deg, #052659, #5483B3); }
 .cuartil-card.cc-vol::before { background: var(--border2); }
 
 .cc-rank-icon {
@@ -347,10 +347,10 @@ header{
   font-size: 24px;
   flex-shrink: 0;
 }
-.cc-q1 .cc-rank-icon { background: var(--red2); border: 1px solid rgba(148,69,53,.3); }
-.cc-q2 .cc-rank-icon { background: var(--yellow2); border: 1px solid rgba(196,147,50,.3); }
-.cc-q3 .cc-rank-icon { background: rgba(15,42,29,.1); border: 1px solid rgba(15,42,29,.25); }
-.cc-q4 .cc-rank-icon { background: var(--green2); border: 1px solid rgba(55,85,52,.3); }
+.cc-q1 .cc-rank-icon { background: var(--red2); border: 1px solid rgba(139,47,58,.3); }
+.cc-q2 .cc-rank-icon { background: var(--yellow2); border: 1px solid rgba(212,149,42,.3); }
+.cc-q3 .cc-rank-icon { background: rgba(2,16,36,.1); border: 1px solid rgba(2,16,36,.25); }
+.cc-q4 .cc-rank-icon { background: var(--green2); border: 1px solid rgba(5,38,89,.3); }
 .cc-vol .cc-rank-icon { background: var(--card2); border: 1px solid var(--border2); }
 
 .cc-info { flex: 1; min-width: 0; }
@@ -467,7 +467,7 @@ header{
         <span class="pill pas">→ <span id="dayPas">—</span> pas.</span>
         <span class="pill d">⚠ <span id="dayD">—</span> det.</span>
         <span class="pill t">📋 <span id="dayN">—</span> enc.</span>
-        <span class="pill t" style="background:rgba(15,42,29,0.08);color:var(--accent);border:1px solid rgba(15,42,29,0.25)">📞 <span id="dayAtendidas">—</span> atend.</span>
+        <span class="pill t" style="background:rgba(2,16,36,0.08);color:var(--accent);border:1px solid rgba(2,16,36,0.25)">📞 <span id="dayAtendidas">—</span> atend.</span>
       </div>
       <div class="progress-bar">
         <div class="pb-p" id="pbDayP" style="width:0%"></div>
@@ -487,7 +487,7 @@ header{
         <span class="pill pas">→ <span id="mesPas">—</span> pas.</span>
         <span class="pill d">⚠ <span id="mesD">—</span> det.</span>
         <span class="pill t">📋 <span id="mesN">—</span> enc.</span>
-        <span class="pill t" style="background:rgba(55,85,52,0.08);color:var(--green);border:1px solid rgba(55,85,52,0.25)">📞 <span id="mesAtendidas">—</span> atend.</span>
+        <span class="pill t" style="background:rgba(5,38,89,0.08);color:var(--green);border:1px solid rgba(5,38,89,0.25)">📞 <span id="mesAtendidas">—</span> atend.</span>
       </div>
       <div class="progress-bar">
         <div class="pb-p" id="pbMesP" style="width:0%"></div>
@@ -514,35 +514,35 @@ header{
     </div>
     <div class="analysis-grid">
       <div class="analysis-metric">
-        <div class="am-icon" style="background:rgba(148,69,53,.1);border-color:rgba(148,69,53,.3);">✂️</div>
+        <div class="am-icon" style="background:rgba(139,47,58,.1);border-color:rgba(139,47,58,.3);">✂️</div>
         <div class="am-data">
           <div class="am-value" id="cortesHoy">—</div>
           <div class="am-label">Cortes Cliente Hoy</div>
         </div>
       </div>
       <div class="analysis-metric">
-        <div class="am-icon" style="background:rgba(15,42,29,.1);border-color:rgba(15,42,29,.25);">📊</div>
+        <div class="am-icon" style="background:rgba(2,16,36,.1);border-color:rgba(2,16,36,.25);">📊</div>
         <div class="am-data">
           <div class="am-value" id="medianaVal">—</div>
           <div class="am-label">TNPS Mín. Objetivo (Mediana)</div>
         </div>
       </div>
       <div class="analysis-metric">
-        <div class="am-icon" style="background:var(--yellow2);border-color:rgba(196,147,50,.3);">📐</div>
+        <div class="am-icon" style="background:var(--yellow2);border-color:rgba(212,149,42,.3);">📐</div>
         <div class="am-data">
           <div class="am-value" id="gapVal">—</div>
           <div class="am-label">Gap vs Mediana</div>
         </div>
       </div>
       <div class="analysis-metric">
-        <div class="am-icon" style="background:var(--red2);border-color:rgba(148,69,53,.3);">🎯</div>
+        <div class="am-icon" style="background:var(--red2);border-color:rgba(139,47,58,.3);">🎯</div>
         <div class="am-data">
           <div class="am-value" id="promMetaVal">—</div>
           <div class="am-label">Promotores p/ Meta 82%</div>
         </div>
       </div>
       <div class="analysis-metric">
-        <div class="am-icon" style="background:var(--green2);border-color:rgba(55,85,52,.3);">📈</div>
+        <div class="am-icon" style="background:var(--green2);border-color:rgba(5,38,89,.3);">📈</div>
         <div class="am-data">
           <div class="am-value" id="promMedianaVal">—</div>
           <div class="am-label">Promotores p/ Mediana</div>
@@ -937,7 +937,7 @@ function renderDash(a) {
         datasets: [{
           label: 'Meta ' + META_TNPS + '%',
           data: a.trend.map(() => META_TNPS),
-          borderColor: '#944535',
+          borderColor: '#8b2f3a',
           backgroundColor: 'transparent',
           borderWidth: 2,
           borderDash: [8, 4],
@@ -949,13 +949,13 @@ function renderDash(a) {
         },{
           label: 'TNPS Diario',
           data: a.trend.map(t => t.tnps),
-          borderColor: '#0F2A1D',
-          backgroundColor: 'rgba(15,42,29,0.08)',
+          borderColor: '#021024',
+          backgroundColor: 'rgba(2,16,36,0.08)',
           borderWidth: 2.5,
           pointRadius: 6,
           pointHoverRadius: 8,
           pointBackgroundColor: '#ffffff',
-          pointBorderColor: '#0F2A1D',
+          pointBorderColor: '#021024',
           pointBorderWidth: 2.5,
           tension: 0.4,
           fill: true,
@@ -965,10 +965,10 @@ function renderDash(a) {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: true, labels: { usePointStyle: true, color: '#375534', font: { size: 11, family: "'DM Sans', sans-serif" }, padding: 16 } } },
+        plugins: { legend: { display: true, labels: { usePointStyle: true, color: '#052659', font: { size: 11, family: "'DM Sans', sans-serif" }, padding: 16 } } },
         scales: {
-          x: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#6B9071' } },
-          y: { min: -100, max: 100, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#6B9071' } }
+          x: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#5483B3' } },
+          y: { min: -100, max: 100, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { color: '#5483B3' } }
         }
       }
     });
